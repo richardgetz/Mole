@@ -1,0 +1,21 @@
+intent:
+  id: dirs-cleaner-cleanup-command
+change_type: feature
+scope: Mole clean system cleanup
+summary: Add safe detection and explicit opt-in cleanup for stale macOS /private/var/dirs_cleaner staging.
+decision: Keep normal mo clean report-only, and add mo clean --dirs-cleaner for deliberate stale staging cleanup using existing sudo and safe_sudo_remove flows.
+constraints:
+  - Never remove /private/var/dirs_cleaner itself.
+  - Only remove same-filesystem, non-symlink, non-mounted, stale top-level or shallow staging entries.
+  - Prove full recursive same-filesystem staleness before removal and fail closed on scan errors.
+  - Respect dry-run, whitelist, and protected-path conventions.
+intent_priority: must
+code_locations:
+  - bin/clean.sh
+  - lib/clean/system.sh
+  - lib/core/file_ops.sh
+  - tests/clean_system_maintenance.bats
+requested_by: Rick
+recorded_by:
+  agent: Codex
+  model: GPT-5
